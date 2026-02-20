@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Health Literacy Assistant</title>
+</head>
+<body>
+  <h2>Paste Prescription Text</h2>
+
+  <textarea id="text" rows="6" cols="50"></textarea><br><br>
+
+  <button onclick="send()">Explain</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function send() {
+      const text = document.getElementById("text").value;
+
+      const response = await fetch("http://127.0.0.1:8000/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+      });
+
+      const data = await response.json();
+      document.getElementById("output").innerText = data.result;
+    }
+  </script>
+</body>
+</html>
